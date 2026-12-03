@@ -595,27 +595,6 @@ La session VNC `:2` et websockify sont actifs :
 
 VNC et noVNC ayant été lancés à la main, ils ne sont pas configurés pour redémarrer automatiquement avec la machine : il faudrait pour cela des unités `systemd`.
 
-### Questions de réflexion
-
-**Quelle est l'utilité de websockify dans l'architecture de noVNC ?**
-Un navigateur ne peut pas ouvrir de connexion TCP brute, alors que le serveur VNC parle le protocole RFB sur TCP. Websockify fait la conversion entre les WebSockets du navigateur et le TCP du serveur VNC. Dans ce TP, il sert aussi les fichiers web de noVNC (option `--web`).
-
-**Quelles sont les différences entre noVNC et les clients VNC standards ?**
-Un client standard (TigerVNC Viewer, RealVNC) est un programme natif qui parle directement RFB et doit être installé sur chaque poste. noVNC est une application web : le client est le navigateur, et il faut une passerelle (websockify) côté serveur.
-
-**Quels sont les avantages et inconvénients de noVNC par rapport à une application VNC native ?**
-
-| | noVNC | Client VNC natif |
-|---|---|---|
-| Installation sur le client | Aucune (navigateur) | Logiciel à installer |
-| Multiplateforme | Oui, partout où il y a un navigateur | Dépend du client |
-| Composants côté serveur | Un de plus (websockify) | Aucun |
-| Performances / fonctionnalités | Plus limitées (latence, presse-papiers, touches spéciales) | Plus complètes |
-| Chiffrement | HTTP par défaut : tunnel SSH ou HTTPS nécessaire | Idem : tunnel SSH recommandé |
-
----
-
-
 
 # Récapitulatif des tunnels
 
