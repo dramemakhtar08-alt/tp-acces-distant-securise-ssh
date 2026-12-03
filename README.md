@@ -615,18 +615,7 @@ Un client standard (TigerVNC Viewer, RealVNC) est un programme natif qui parle d
 
 ---
 
-# Difficultés rencontrées et solutions
 
-| Problème | Solution |
-|---|---|
-| `mysql` non reconnu sur Windows | Installation du client MariaDB, puis appel avec le chemin complet de `mysql.exe` |
-| `ERROR 2026 : SSL is required, but the server does not support it` | Ajout de l'option `--skip-ssl` : le serveur Ubuntu n'a pas de SSL configuré, et le chiffrement est déjà assuré par le tunnel SSH |
-| `A X11 server is already running for display :1` | L'affichage `:1` était déjà occupé : utilisation de l'affichage `:2` (`vncserver :2`, port 5902) |
-| `bind [127.0.0.1]:5902: Address already in use` | La commande du tunnel avait été lancée depuis le serveur Ubuntu au lieu du client Windows : le tunnel doit être ouvert depuis le client |
-| Écran noir après connexion VNC | XFCE cherchait l'affichage `wayland-0` : création d'un fichier `~/.vnc/xstartup` forçant X11 et l'affichage `:2` |
-| noVNC injoignable depuis Windows (`TcpTestSucceeded : False`, `ERR_NETWORK_CHANGED` dans le navigateur) | Le pare-feu `ufw` bloquait le port 6080 : ouverture temporaire pour le test d'accès direct, puis passage par le tunnel SSH qui n'a besoin que du port 22 |
-
----
 
 # Récapitulatif des tunnels
 
